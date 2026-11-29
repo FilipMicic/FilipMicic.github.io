@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+        <link rel="stylesheet" href="css/style.css">
+        <link rel="stylesheet" href="css/profil.css">
+        
+        <title>
+            Moj profil - Filip Micic
+        </title>
+     
+    </head>
+
+    <body class="body">
+     <div class="scroll-progress" id="scroll-progress"></div>
+        <header class="header">
+            <div class="header-content">
+                <a href="index.html" class="logo">
+                   <img src="slike/logo.png" alt="Mićić">
+                </a>
+
+                <nav class="navigation">
+                <a href="index.html">Početna</a>
+                <a href="omeni.html">O meni</a>
+                <a href="aplikacije.html">Aplikacije</a>
+                <a href="kontakt.html">Kontakt</a>
+            </nav>
+            <div class="user-menu" id="user-menu">
+                <!--logout ovan-->
+            
+                <a class="login" id="loginLink" href="login.html"><i class="fas fa-user"></i></a>
+
+                <!--Loginovan-->
+
+                <button class="login profile-toggle" id="profileToggle" type="button" hidden>
+                <i class="fas fa-user"></i>
+                </button>    
+
+
+                <div class="user-dropdown" id="userDropdown" hidden>
+                <div class="user-avatar">
+                    <i class="fas fa-user-circle"></i>
+                </div>
+
+                <h3 class="username-container">
+                    <span id="userName">Korisnik</span>
+                    <span class="admin-badge" id="adminBadge" hidden>Admin</span>
+                </h3>
+                <p id="userEmail">email@example.com</p>
+
+                <div class="dropdown-divider"></div>
+
+
+
+                <button class="logout" id="logoutButton" type="button">
+                    <i class="fas fa-sign-out-alt"></i> 
+                    Odjavi se
+                </button>
+                </div>
+            </div>
+        </header>
+
+        <main class="profile-main">
+
+            <div class="profile-heading">
+                <h1>Moj <span>profil</span></h1>
+                <p>Upravljanje vašim profilom</p>
+            </div>
+
+            <div class="profile-layout">
+                <section class="profile-card">
+                
+                    <div class="profile-avatar-container">
+                        <div class="profile-avatar" id="profileAvatar">
+                            <i class="fas fa-user-circle"></i>
+                        </div>
+                        <input type="file" id="avatarInput" accept="image/png, image/jpeg, image/webp" hidden>
+
+                    <button type="button" class="change-avatar-btn" id="changeAvatarBtn">
+                        <i class="fas fa-camera"></i>
+                    </button>
+
+                    </div>
+
+
+                    <h2 id="profileUsername">Korisnik</h2>
+
+                    <p class="profile-email" id="profileEmail">
+                        korisnik@email.com
+                    </p>
+                    
+                    <div class="profile-badge">
+                        <i class="fas fa-user-shield"></i>
+                            Član
+                    </div>
+
+                    <div class="profile-info-item">
+                        <i class="fas fa-calendar-alt"></i>
+                        <div>
+                            <span>Član od </span>
+                            <strong id="profileCreatedAt">../../....</strong>
+                        </div>
+                    </div>
+
+
+                    <div class="profile-info-item">
+                        <i class="fas fa-comments"></i>
+                        <div>
+                            <span>Obavljeno komentara </span>
+                            <strong id="profileComments">0</strong>
+                        </div>
+                    </div>
+
+
+
+                
+
+                </section> 
+
+
+
+                <section class="profile-settings">
+                    <div class="settings-header">
+                        <h2>Podešavanja profila</h2>
+                        <p>Upravljanje podešavanjima vašeg profila</p>
+                    </div>
+
+
+                <button type="button" class="settings-option" id="avatarOption">
+                    <div class="settings-option-icon">
+                        <i class="fas fa-camera"></i>
+                    </div>
+
+
+
+                    <div class="settings-option-info">
+                        <h3>Promena avatara</h3>
+                        <p>Promenite fotografiju vašeg profila.</p>
+                    </div>
+
+                    <i class="fas fa-chevron-right settings-arrow"></i>
+
+                </button>
+
+                <button type="button" class="settings-option" id="usernameOption">
+                    <div class="settings-option-icon">
+                        <i class="fas fa-pen"></i>
+                    </div>
+
+                    <div class="settings-option-info">
+                        <h3>Korisničko ime</h3>
+                        <p>Ažurirajte vaše korisničko ime.</p>
+                    </div>
+
+                    <i class="fas fa-chevron-right settings-arrow"></i>
+
+                </button>
+
+                <button type="button" class="settings-option" id="passwordOption">
+                    <div class="settings-option-icon">
+                        <i class="fas fa-lock"></i>
+                    </div>
+
+                    <div class="settings-option-info">
+                        <h3>Lozinka</h3>
+                        <p>Ažurirajte vašu lozinku.</p>
+                    </div>
+
+                    <i class="fas fa-chevron-right settings-arrow"></i>
+
+                </button>
+
+
+                <button type="button" class="settings-option delete-option" id="deleteAccountOption">
+                    <div class="settings-option-icon">
+                        <i class="fas fa-trash-alt"></i>
+                    </div>
+
+                    <div class="settings-option-info">
+                        <h3>Obriši nalog</h3>
+                        <p>Trajno obrišite vaš nalog i sve podatke.</p>
+                    </div>
+
+                    <i class="fas fa-chevron-right settings-arrow"></i>
+
+                </button>
+
+
+                </section>
+            </div>
+            
+        </main>
+        <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+        <script src="js/supabase.js"></script>
+        <script src="js/auth.js"></script>
+        <script src="js/profile.js"></script>
+    </body>
+</html>

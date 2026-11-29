@@ -1,0 +1,341 @@
+.profile-main {
+    width: min(1100px, 90%);
+    margin: 130px auto 70px;
+    min-height: 70vh;
+}
+
+.profile-heading {
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+.profile-heading h1 {
+   color: #fff;
+   font-size: 38px;
+   margin-bottom: 10px;
+}
+
+
+.profile-heading p {
+    color: #999;
+    font-size: 14px;
+}
+
+
+
+
+.profile-layout {
+    display: grid;
+    grid-template-columns: 0.85fr 1.5fr;
+    gap: 25px;
+    align-items: start;
+}
+
+
+.profile-card,
+.profile-settings {
+    background: linear-gradient(145deg, #151515, #0d0d0d);
+    border-radius: 16px;
+    border: 1px solid rgba(140, 35, 35, 0.25);
+}
+
+.profile-card {
+    padding: 30px;
+    text-align: center;
+}
+
+.profile-avatar-container
+{
+    position: relative;
+    width: 115px;
+    margin: 0 auto 20px;
+}
+
+.profile-avatar
+{
+    width: 115px;
+    height: 115px;
+    border-radius: 50%;
+    background: #222;
+    border: 3px solid #8c2323;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+}
+
+
+
+
+.profile-avatar i {
+    font-size: 50px;
+    color: #888;
+}
+
+.change-avatar-btn {
+    position: absolute;
+    bottom: 0;
+    right: 0;
+
+    background: #8C2323;
+    color: #fff;
+    border: 3px solid #151515;
+
+    border-radius: 50%;
+    width: 36px;
+    height: 36px    ;
+    
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.change-avatar-btn:hover {
+    background: #b52e2e;
+    transform: scale(1.1);
+}
+
+
+.profile-card h2
+{
+    color: #fff;
+    font-size: 21px;
+    margin-bottom: 7px;
+    overflow-wrap: anywhere;
+}
+
+.profile-email {
+    color: #999;
+    font-size: 13px;
+    overflow-wrap: anywhere;
+}
+
+.profile-badge
+{
+    display: inline-block;
+    align-items: center;
+    gap: 7px;
+    background: rgba(140, 35, 35, 0.15);
+    color: #d66d6d;
+    font-size: 12px;
+    padding: 7px 14px;
+    border-radius: 20px;
+    margin-top: 17px;
+}
+
+
+.profile-info-item {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    margin-bottom: 20px;
+}
+
+.profile-info-item:last-child {
+    margin-bottom: 0;
+}
+
+.profile-info-item > i {
+    color: #8c2323;
+    font-size: 18px;
+    width: 22px;
+    text-align: center;
+}
+
+.profile-info-item div{
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    
+}
+
+.profile-info-item span {
+    color: #888;
+    font-size: 12px;
+}
+
+.profile-info-item strong
+{
+    color: #eee;
+    font-size: 13px;
+}
+
+.profile-settings {
+    padding: 30px;
+}
+
+.settings-header {
+    margin-bottom:20px;
+}
+
+.settings-header h2 {
+    color: #fff;
+    font-size: 21px;
+    margin-bottom: 7px;
+}
+
+
+.settings-header p {
+    color: #888;
+    font-size: 13px;
+}
+
+
+.settings-option {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+
+    padding: 19px 12px;
+    background: transparent;
+    border:none;
+    border-bottom: 1px solid #292929;
+
+    text-align: left;
+    cursor: pointer;
+    transition: 0.25s;
+}
+
+
+.settings-option:last-child {
+    border-bottom: none;
+}
+
+.settings-option:hover {
+    background: rgba(140, 35, 35, 0.07);
+    border-radius: 9px;
+}
+
+.settings-option-icon {
+    width: 43px;
+    height: 43px;
+    flex-shrink: 0;
+    border-radius: 11px;
+    background: rgba(140, 35, 35, 0.15);
+    color:#c34b4b;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 17px;
+}
+
+.settings-option-info
+{
+    flex: 1;
+    min-width: 0;
+}
+
+.settings-option-info h3 {
+    color: #fff;
+    font-size: 15px;
+    margin-bottom: 3px;
+}
+
+.settings-option-info p {
+    color: #888;
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+
+.settings-arrow {
+    color: #777;
+    font-size: 13px;
+
+    transition: 0.25s;
+}
+
+.settings-option:hover .settings-arrow {
+    color: #fff;
+    transform: translateX(4px);
+}
+
+.settings-option.delete-option .settings-option-icon {
+    background: rgba(190, 55, 55, 0.12);
+    color: #e05252;
+}   
+
+.settings-option.delete-option .settings-option-info h3 {
+    color: #e05252;
+}
+
+.settings-option.delete-option:hover{
+    background: rgba(235, 42, 42, 0.378);
+}
+
+
+
+.avatar-image {
+    object-fit: contain;
+    object-position: center;
+    display: block;
+    border-radius: 50%;
+}
+
+
+.user-avatar .avatar-image {
+    width: 100%;
+    height: 100%;
+}
+
+
+.profile-avatar .avatar-image {
+    width: 100%;
+    height: 100%;
+}
+
+
+@media (max-width: 767px) {
+
+    .profile-main {
+        width: 92%;
+        margin: 105px auto 40px;
+    }
+
+    .profile-heading {
+        margin-bottom: 25px;
+    }
+
+    .profile-heading h1 {
+        font-size: 29px;
+    }
+
+    .profile-heading p {
+        font-size: 12px;
+        line-height: 1.6;
+    }
+
+    .profile-card {
+        padding: 25px 20px;
+    }
+
+    .profile-settings {
+        padding: 21px 17px;
+    }
+
+    .settings-header h2 {
+        font-size: 18px;
+    }
+
+    .settings-option {
+        gap: 12px;
+        padding: 17px 7px;
+    }
+
+    .settings-option-icon {
+        width: 39px;
+        height: 39px;
+        font-size: 15px;
+    }
+
+    .settings-option-info h3 {
+        font-size: 14px;
+    }
+
+    .settings-option-info p {
+        font-size: 11px;
+    }
+
+}
+
+

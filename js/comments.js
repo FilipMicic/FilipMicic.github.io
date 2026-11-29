@@ -85,7 +85,7 @@ async function loadComments()
 
     const { data: comments, error } = await supabaseClient
         .from('comments')
-        .select('id, user_id, content, created_at, profiles(username, role)')
+        .select('id, user_id, content, created_at, profiles(username, role, avatar_url)')
         .eq('project_slug', projectSlug)
         .order('created_at', { ascending: false });
 
@@ -117,7 +117,18 @@ async function loadComments()
 
         const avatar = document.createElement('div');
         avatar.className = 'comment-avatar';
-        avatar.innerHTML = '<i class="fa-solid fa-user"></i>';
+        
+        if(comment.profiles?.avatar_url)
+        {
+            const img = document.createElement('img');
+            img.src = comment.profiles.avatar_url;
+            img.alt = 'Profilna slika';
+            img.className = 'comment-avatar-image';
+            avatar.appendChild(img);
+        }else
+        {
+            avatar.innerHTML = '<i class="fas fa-user-circle"></i>';
+        }
 
         const userInfo = document.createElement('div');
         userInfo.className = 'comment-user-info';
