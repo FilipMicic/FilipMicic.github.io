@@ -11,6 +11,7 @@ const profilePageEmail = document.getElementById('profileEmail');
 
 const profileCreatedAt = document.getElementById('profileCreatedAt');
 const profileComments = document.getElementById('profileComments');
+const adminBadge = document.getElementById('adminBadge');
 
 async function updateUserMenu(session) 
 {
@@ -36,8 +37,13 @@ async function updateUserMenu(session)
             
                 displayAvatar(profile?.avatar_url);
 
-        profilePageUsername.textContent = profile?.username || 'Korisnik';
-        profilePageEmail.textContent = session.user.email || '';
+        if (profilePageUsername) {
+            profilePageUsername.textContent = profile?.username || 'Korisnik';
+        }
+
+        if (profilePageEmail) {
+            profilePageEmail.textContent = session.user.email || '';
+        }
             
         
         if (error)
@@ -45,8 +51,18 @@ async function updateUserMenu(session)
             console.error('Greška prilikom učitavanja korisničkog profila:', error);
         }
 
-        profileUsername.textContent = profile?.username || 'Korisnik';
-        profileEmail.textContent = session.user.email || '';
+        if (profileUsername) {
+            profileUsername.textContent = profile?.username || 'Korisnik';
+        }
+
+        if (profileEmail) {
+            profileEmail.textContent = session.user.email || '';
+        }
+
+        console.log('Dropdown username:', profileUsername);
+console.log('Dropdown email:', profileEmail);
+console.log('Učitani username:', profile?.username);
+console.log('Učitani email:', session.user.email);  
 
 
         if(adminBadge)
@@ -271,7 +287,7 @@ async function loadProfileStats(userId) {
         .single();
 
     
-    if (!profileError && profile?.created_at) {
+    if (!profileError && profile?.created_at && profileCreatedAt) {
     
     
     profileCreatedAt.textContent = new Date(profile.created_at).toLocaleDateString('sr-RS', {
@@ -287,7 +303,7 @@ async function loadProfileStats(userId) {
         .select('id', { count: 'exact', head: true })
         .eq('user_id', userId);
 
-    if (!commentsError) {
+    if (!commentsError && profileComments) {
         profileComments.textContent = count ?? 0;
     }
     
