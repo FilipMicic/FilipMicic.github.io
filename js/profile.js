@@ -13,6 +13,34 @@ const profileCreatedAt = document.getElementById('profileCreatedAt');
 const profileComments = document.getElementById('profileComments');
 const adminBadge = document.getElementById('adminBadge');
 
+
+const usernameOption = document.getElementById('usernameOption');
+const usernameModal = document.getElementById('usernameModal');
+const usernameForm = document.getElementById('usernameForm');
+
+const newUsername = document.getElementById('newUsername');
+const usernamePassword = document.getElementById('usernamePassword');
+const usernameMessage = document.getElementById('usernameMessage');
+
+const closeUsernameModal = document.getElementById('closeUsernameModal');
+const cancelUsername = document.getElementById('cancelUsername');
+
+
+
+
+const passwordOption = document.getElementById('passwordOption');
+const passwordModal = document.getElementById('passwordModal');
+const passwordForm = document.getElementById('passwordForm');
+
+
+const newPassword = document.getElementById('newPassword');
+const confirmPassword = document.getElementById('confirmPassword');
+const passwordMessage = document.getElementById('passwordMessage');
+const currentPassword = document.getElementById('currentPassword');
+
+const closePasswordModal = document.getElementById('closePasswordModal');
+const cancelPassword = document.getElementById('cancelPassword');
+
 async function updateUserMenu(session) 
 {
     if (!session) 
@@ -232,10 +260,6 @@ if(avatarInput) {
         try { const { data:{user}, error:userError} = await supabaseClient.auth.getUser();
 
 
-        console.log('Korisnik:', user);
-console.log('Korisnički ID:', user?.id);
-console.log('Greška:', userError);
-
 
         if(userError|| !user) {
             alert('Morate biti prijavljeni da biste promenili avatar.');
@@ -310,4 +334,258 @@ async function loadProfileStats(userId) {
 
 
 }
+
+
+usernameOption?.addEventListener('click', () => {
+    usernameModal.hidden = false;
+    usernameMessage.textContent = '';
+    newUsername.value = '';
+    usernamePassword.value = '';
+});
+
+function closeUsernameModalFunc() {
+    usernameModal.hidden = true;
+    usernameMessage.textContent = '';
+    newUsername.value = '';
+    usernamePassword.value = '';
+}
+
+
+closeUsernameModal?.addEventListener('click', closeUsernameModalFunc);
+cancelUsername?.addEventListener('click', closeUsernameModalFunc);
+
+
+usernameModal?.addEventListener('click', (event) => {
+    if (event.target === usernameModal) {
+        closeUsernameModalFunc();
+    }
+});
+
+
+
+usernameForm?.addEventListener('submit', async (event) => {
+    event.preventDefault();
+
+
+    const username = newUsername.value.trim();
+    const password = usernamePassword.value;
+
+
+    usernameMessage.textContent = '';
+    usernameMessage.style.color = '';
+
+    if(!/^[a-zA-Z0-9_]{3,20}$/.test(username)) {  
+        
+            usernameMessage.textContent = 
+                'Korisničko ime mora imati između 3 i 20 karaktera i može sadržati samo slova, brojeve i donje crte.';
+            usernameMessage.style.color = '#ff5555';
+            return;
+    }
+
+    if(!password) {
+        usernameMessage.textContent = 'Molimo unesite trenutnu lozinku.';
+        usernameMessage.style.color = '#ff5555';
+        return;
+    }
+
+    const saveButton = document.getElementById('saveUsername');
+
+    saveButton.disabled = true;
+    saveButton.textContent = 'Čuvanje...';
+
+    try {
+        const { data: { user }, error: userError } = await supabaseClient.auth.getUser();
+
+        if (userError || !user) {
+                throw new Error('Morate biti prijavljeni da biste promenili korisničko ime.');
+        }
+
+        if (!user.email) {
+                throw new Error('Korisnik nema registrovanu email adresu.');            
+        }
+
+    
+        const { error: passwordError } = await supabaseClient.auth.signInWithPassword({
+            email: user.email,
+            password: password
+        });
+
+        if (passwordError) {
+            throw new Error('Pogrešna lozinka. Molimo pokušajte ponovo.');
+        }
+
+
+        const { error: updateError } = await supabaseClient
+            .from('profiles')
+            .update({ username: username })
+            .eq('id', user.id);
+
+
+        if (updateError) {
+            if(updateError.code === '23505') {
+                throw new Error('Korisničko ime je već zauzeto. Molimo izaberite drugo.');
+            }
+
+            throw updateError;
+        }
+
+
+        if(typeof profilePageUsername !== 'undefined' && profilePageUsername) {
+            profilePageUsername.textContent = username;
+        }
+
+        if(typeof profileUsername !== 'undefined' && profileUsername) {
+            profileUsername.textContent = username;
+        }
+
+
+        usernameMessage.textContent = 'Korisničko ime uspešno promenjeno!';
+        usernameMessage.style.color = '#55ff55';
+
+
+        setTimeout(() => {
+            closeUsernameModalFunc();
+        }, 1500);
+
+
+    } catch (error) {
+        console.error('Greška prilikom promene korisničkog imena:', error);
+        usernameMessage.textContent = error.message || 'Došlo je do greške. Molimo pokušajte ponovo.';
+        usernameMessage.style.color = '#ff5555';
+    }
+    finally {
+        saveButton.disabled = false;
+        saveButton.textContent = 'Sačuvaj';
+    }
+
+});
+
+
+
+
+
+passwordOption?.addEventListener('click', () => {
+    passwordModal.hidden = false;
+    passwordMessage.textContent = '';
+    newPassword.value = '';
+    confirmPassword.value = '';
+    currentPassword.value = '';
+});
+
+
+function closePasswordModalFunc() {
+    passwordModal.hidden = true;
+    passwordMessage.textContent = '';
+    newPassword.value = '';
+    confirmPassword.value = '';
+    currentPassword.value = '';
+}
+
+
+closePasswordModal?.addEventListener('click', closePasswordModalFunc);
+cancelPassword?.addEventListener('click', closePasswordModalFunc);
+
+
+passwordModal?.addEventListener('click', (event) => {
+    if (event.target === passwordModal) {
+        closePasswordModalFunc();
+    }
+});
+
+
+
+passwordForm?.addEventListener('submit', async (event) => {
+    event.preventDefault();
+
+    const newPass = newPassword.value;
+    const confirmPass = confirmPassword.value;
+    const currentPass = currentPassword.value;
+
+    passwordMessage.textContent = '';
+    passwordMessage.style.color = '#ff5555';
+
+
+
+    if(!newPass || !confirmPass || !currentPass) {
+        passwordMessage.textContent = 'Molimo popunite sva polja.';
+        return;
+    }
+
+
+    if(newPass !== confirmPass) {
+        passwordMessage.textContent = 'Nova lozinka i potvrda lozinke se ne poklapaju.';
+        return;
+    }
+
+    if(newPass === currentPass) {
+        passwordMessage.textContent = 'Nova lozinka ne može biti ista kao trenutna lozinka.';
+        return;
+    }
+
+    if(newPass.length < 8) {
+        passwordMessage.textContent = 'Nova lozinka mora imati najmanje 8 karaktera.';
+        return;
+    }
+
+    if(!/\d/.test(newPass) || !/[a-zA-Z]/.test(newPass)) {
+        passwordMessage.textContent = 'Nova lozinka mora sadržati bar jedno slovo i jedan broj.';
+        return;
+    }
+
+
+    try {
+        const { data: { user }, error: userError } = await supabaseClient.auth.getUser();
+
+        if (userError || !user) {
+            throw new Error('Morate biti prijavljeni da biste promenili lozinku.');
+        }
+
+        const { error: loginError } = await supabaseClient.auth.signInWithPassword({
+            email: user.email,
+            password: currentPass
+        });
+
+        if(loginError) {
+            passwordMessage.textContent = 'Pogrešna trenutna lozinka. Molimo pokušajte ponovo.';
+            return;
+        }
+
+
+        const { error: updateError } = await supabaseClient.auth.updateUser({
+            password: newPass
+        });
+
+
+        if(updateError) {
+            throw updateError;
+        }
+
+        passwordMessage.textContent = 'Lozinka uspešno promenjena!';
+        passwordMessage.style.color = '#55ff55';
+
+
+        passwordForm.reset();
+
+
+        setTimeout(() => {
+            closePasswordModalFunc();
+        }, 1500);
+
+
+    } catch (error) {
+        passwordMessage.textContent = error.message || 'Došlo je do greške. Molimo pokušajte ponovo.';
+
+        passwordMessage.style.color = '#ff5555';
+        passwordMessage.textContent = error.message || 'Došlo je do greške. Molimo pokušajte ponovo.';
+    }
+
+});
+
+
+
+
+
+
+
+
 

@@ -172,7 +172,7 @@
 
                 </button>
 
-                <button type="button" class="settings-option delete-option" id="deleteAccountOption">
+                <button type="button" class="settings-option delete-option" id="deleteAvatarOption">
                     <div class="settings-option-icon">
                         <i class="fas fa-trash-alt"></i>
                     </div>
@@ -203,7 +203,105 @@
 
                 </section>
             </div>
-            
+
+            <div class="overlay-module" id="usernameModal" hidden>
+
+                <div class="modal-content">
+
+                    <button type="button" class="close-modal" id="closeUsernameModal">
+                        <i class="fas fa-times"></i>
+                    </button>
+
+                    <h2>Promena korisničkog imena</h2>
+                    <p>Unesite novo korisničko ime za vaš profil i vašu lozinku.</p>
+
+                    <form id="usernameForm">
+                        <div class="form-group">
+                            <label for="newUsername">Novo korisničko ime</label>
+                            <input 
+                                type="text" 
+                                id="newUsername" 
+                                placeholder="Novo korisničko ime" 
+                                minlength="3"
+                                maxlength="20"
+                                required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="usernamePassword">Lozinka</label>
+                            <input 
+                                type="password" 
+                                id="usernamePassword" 
+                                placeholder="Lozinka"   
+                                required>
+                        </div>
+
+                        <p id="usernameMessage"></p>
+
+                        <div class="modal-buttons">
+                            <button type="button" class="cancel-btn" id="cancelUsername">Otkaži</button>
+                            <button type="submit" class="submit-btn" id="saveUsername">Sačuvaj promene</button>
+                        </div>
+
+                    </form>
+
+                </div>
+
+            </div>
+
+
+            <div class="overlay-module" id="passwordModal" hidden>
+
+                <div class="modal-content">
+
+                    <button type="button" class="close-modal" id="closePasswordModal">
+                        <i class="fas fa-times"></i>
+                    </button>
+
+                    <h2>Promena lozinke</h2>
+                    <p>Unesite novu lozinku za vaš profil i vašu trenutnu lozinku.</p>
+
+                    <form id="passwordForm">
+                        <div class="form-group">
+                            <label for="newPassword">Nova lozinka</label>
+                            <input 
+                                type="password" 
+                                id="newPassword" 
+                                placeholder="Nova lozinka" 
+                                minlength="6"
+                                required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="confirmPassword">Potvrdi novu lozinku</label>
+                            <input 
+                                type="password" 
+                                id="confirmPassword" 
+                                placeholder="Potvrdi novu lozinku" 
+                                minlength="6"
+                                required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="currentPassword">Trenutna lozinka</label>
+                            <input 
+                                type="password" 
+                                id="currentPassword" 
+                                placeholder="Trenutna lozinka"   
+                                required>
+                        </div>
+
+                        <p id="passwordMessage"></p>
+
+                        <div class="modal-buttons">
+                            <button type="button" class="cancel-btn" id="cancelPassword">Otkaži</button>
+                            <button type="submit" class="submit-btn" id="savePassword">Sačuvaj promene</button>
+                        </div>
+
+                    </form>
+
+                </div>
+
         </main>
         <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
         <script src="js/supabase.js"></script>
