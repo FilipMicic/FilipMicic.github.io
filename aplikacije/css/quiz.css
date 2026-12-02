@@ -505,6 +505,18 @@
                 background: #301717;
             }
 
+            @media (hover:hover) and (pointer: fine)
+            {
+                .answer-button:hover:not(:disabled)
+                {
+                    transform: translateY(-2px);
+
+                    border-color: #d34c4c;
+
+                    background: #301717;
+                }
+            }
+
             .answer-button.correct
             {
                 background: #16452b;
