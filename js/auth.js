@@ -121,7 +121,7 @@ if (registerForm) {
                     data: {
                         username: username
                     },
-                    emailRedirectTo: 'https://filipmicic.github.io/MicicF-portfolio/login.html'
+                    emailRedirectTo: 'https://filipmicic.github.io/login.html'
                 }
             });
 
@@ -262,7 +262,7 @@ if(forgotPasswordLink) {
 
         try {
             const { error } = await supabaseClient.auth.resetPasswordForEmail(email, {
-                redirectTo: 'https://filipmicic.github.io/MicicF-portfolio/reset-password.html'
+                redirectTo: 'https://filipmicic.github.io/reset-password.html'
             });
 
             if (error) throw error;
